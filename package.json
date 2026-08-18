@@ -1,0 +1,31 @@
+{
+  "name": "pg-sql-learning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hands-on PostgreSQL replication, partitioning, and sharding learning project",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "migrate": "tsx src/db/migrate.ts",
+    "seed": "tsx src/db/seed.ts",
+    "setup": "tsx src/db/setup.ts",
+    "test:phase1": "tsx scripts/testing/phase1.ts",
+    "compose:up": "docker compose up -d",
+    "compose:down": "docker compose down",
+    "compose:logs": "docker compose logs -f primary"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.1",
+    "@types/pg": "^8.11.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

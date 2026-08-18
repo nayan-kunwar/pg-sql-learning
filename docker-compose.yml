@@ -1,0 +1,26 @@
+# Phase 1: a single PostgreSQL instance named "primary".
+# Later phases add replica-1, replica-2, and independent shards.
+
+services:
+  primary:
+    image: postgres:16-alpine
+    container_name: pg-learn-primary
+    restart: unless-stopped
+    ports:
+      # Host 5433 avoids colliding with a local PostgreSQL on 5432 (common on Windows).
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: store
+    volumes:
+      - primary_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d store"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+volumes:
+  primary_data:
